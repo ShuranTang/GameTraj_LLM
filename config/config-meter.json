@@ -1,0 +1,95 @@
+{
+    "config_name": "config.json",
+    "train": true,
+    "eval": true,
+    "model_name_or_path": "./models/t5-small",
+    "model_config_name": null,
+    "model_type": null,
+    "dataset_path": "./datasets/",
+    "dataset_name": "eth",
+    "metric": "meter",
+    "obs_len": 8,
+    "pred_len": 12,
+    "preprocessing_num_workers": 64,
+    "cache_dir": "./.cache/",
+    "overwrite_cache": false,
+    "tokenizer_name": "./checkpoint/tokenizer/trajectoryspiece-meter-bpe/",
+    "use_slow_tokenizer":false,
+    "pad_to_max_length": false,
+    "history_column": "observation",
+    "future_column": "forecast",
+    "max_source_length": 512,
+    "max_target_length": 100,
+    "per_device_train_batch_size": 128,
+    "per_device_eval_batch_size": 64,
+    "per_device_inference_batch_size": 1,
+    "num_train_epochs": 8,
+    "max_train_steps": null,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "lr_scheduler_type": "linear",
+    "num_warmup_steps": 0,
+    "seed": 0,
+    "checkpoint_path": "./checkpoint/",
+    "checkpoint_name": "NETraj",
+    "checkpointing_steps": "epoch",
+    "resume_from_checkpoint": null,
+    "use_logger": false,
+    "logger_type": "",
+    "num_beams": 3,
+    "deterministic": true,
+    "top_k": 0,
+    "temperature": 0.7,
+    "best_of_n": 20,
+    "num_samples": 1000,
+    "logging_steps": 500,
+    "save_steps": 20000,
+    "training_mode": "ego",
+    "neighbor_model_path": "./checkpoint/NETraj-Neighbor-eth",
+    "two_stage": true,
+    "iterative_prediction": false,
+    "max_iterations": 3,
+    "safety_threshold": 0.8,
+    "max_neighbors": 5,
+    "neighbor_prediction_method": "model",
+    "local_files_only": true,
+    "use_local_models": true,
+    "trajectory_format": {
+        "coord_precision": 2,
+        "pixel_precision": 1,
+        "separator": " "
+    },
+    "social_model": {
+        "hidden_dim": 64,
+        "attention_heads": 4
+    },
+    "iterative_config": {
+        "weight_strategy": "linear",
+        "linear_weights": [0.1, 0.3, 0.6],
+        "confidence_threshold": 0.7
+    },
+    "memory_bank": {
+        "spatial_index_radius": 5.0,
+        "collision_threshold": 0.5
+    },
+    "eval_every": 1,
+    "eval_steps": null,
+    "gradient_clipping": 1.0,
+    "gradient_scaling": true,
+    "eval_memory_clear_freq": 10,
+    "neighbor_pred_batch_size": "auto",
+
+    "memory_optimization": {
+        "monitor_memory": true,
+        "max_gpu_memory": 0.9,
+        "clear_cache_freq": 5
+    },
+
+    "numerical_stability": {
+        "gradient_clipping": true,
+        "mixed_precision": "fp16",
+        "loss_scaling": true
+    }
+
+}

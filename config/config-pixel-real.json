@@ -1,0 +1,129 @@
+{
+    "config_name": "config.json",
+    "train": false,
+    "eval": false,
+    "model_name_or_path": "./models/t5-small",
+    "model_config_name": null,
+    "model_type": null,
+    "dataset_path": "./datasets/",
+    "dataset_name": null,
+    "metric": "pixel",
+    "obs_len": 8,
+    "pred_len": 12,
+    "preprocessing_num_workers": 64,
+    "cache_dir": "./.cache/",
+    "overwrite_cache": false,
+    "tokenizer_name": "./checkpoint/tokenizer/trajectoryspiece-pixel-bpe/",
+    "use_slow_tokenizer": true,
+    "pad_to_max_length": false,
+    "history_column": "observation",
+    "future_column": "forecast",
+    "max_source_length": 512,
+    "max_target_length": 128,
+    "per_device_train_batch_size": 64,
+    "per_device_eval_batch_size": 64,
+    "per_device_inference_batch_size": 1,
+    "num_train_epochs": 8,
+    "max_train_steps": null,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "lr_scheduler_type": "linear",
+    "num_warmup_steps": 0,
+    "seed": 0,
+    "checkpoint_path": "./checkpoint/NETraj-Ego-eth/final_model/",
+    "checkpoint_name": null,
+    "checkpointing_steps": "epoch",
+    "resume_from_checkpoint": null,
+    "use_logger": false,
+    "logger_type": "",
+    "num_beams": 2,
+    "deterministic": false,
+    "top_k": 0,
+    "temperature": 0.7,
+    "best_of_n": 20,
+    "num_samples": 1000,
+    "realtime": {
+        "enable": true,
+        "device": "auto",
+        "video_source": "./video/1_04_17_00.mp4",
+        "frame_rate": 30,
+        "resolution": [1280, 720],
+        "display_scale": 0.7,
+        "confidence_threshold": 0.2,
+        "min_consecutive_frames": 3,
+        "detection_interval": 1,
+        "trace_length": 60,
+        "queue_size": 100,
+        "save_interval": 10,
+        "data_dir": "./realtime_data"
+    },
+
+    "threading": {
+        "num_detection_threads": 1,
+        "num_prediction_threads": 1,
+        "num_display_threads": 1,
+        "max_queue_size": 100,
+        "timeout": 1.0
+    },
+
+
+    "visualization": {
+        "draw_detections": true,
+        "draw_predictions": true,
+        "draw_trajectories": true,
+        "draw_ids": true,
+        "draw_fps": true,
+        "prediction_colors": [
+            [0, 255, 0],  
+            [0, 255, 255],
+            [255, 0, 255],
+            [255, 255, 0],
+            [128, 0, 128],
+            [0, 165, 255]
+        ],
+        "detection_color": [255, 0, 0],
+        "trajectory_color": [0, 0, 255]
+    },
+
+    "performance": {
+        "use_half_precision": true,
+        "max_batch_size": 8,
+        "warmup_iterations": 10,
+        "profile_mode": false,
+        "memory_monitor": true,
+        "gpu_memory_fraction": 0.8
+    },
+
+    "fallback": {
+        "enable_simple_prediction": true,
+        "simple_prediction_velocity": [0.5, 0.0],
+        "physics_based_fallback": true,
+        "physics_decay_factor": 0.98,
+        "direction_correction": true,
+        "max_simple_predictions": 5
+    },
+
+
+    "monitoring": {
+        "log_level": "INFO",
+        "log_file": "./logs/realtime_system.log",
+        "performance_log_interval": 5,
+        "save_detections": true,
+        "save_predictions": true,
+        "csv_precision": 2
+    },
+
+    "advanced": {
+        "motion_pattern_analysis": true,
+        "pattern_thresholds": {
+            "high_speed": 0.8,
+            "low_speed": 0.3,
+            "direction_change": 30
+        },
+        "trajectory_smoothing": true,
+        "smoothing_window": 3,
+        "prediction_validation": true,
+        "max_prediction_error": 10.0
+    }
+}
